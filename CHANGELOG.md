@@ -4,6 +4,35 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.1
+- **NEW:** LiteSpeed – optional shared cache for shoppers with a cart (off by default), the cart updates through WooCommerce fragments.*
+- **NEW:** LiteSpeed mode – Cache 404 pages works here too, each 404 page is kept for an hour at most.*
+- **NEW:** Included URL parameters – a * at the end covers a group of parameters, for example attribute_pa_*.*
+- **NEW:** Developers – filter zizi_cache_wc_internal_meta_keys and action zizi_cache_purge_front_caches.*
+- **IMPROVED:** Page cache – with preloading on, expired pages stay served and are refreshed in the background a few at a time.*
+- **IMPROVED:** LiteSpeed preload – less load on shared hosting: slows down on slow renders, spreads expiry and also refreshes key pages it missed.*
+- **IMPROVED:** WooCommerce – product saves through the REST API (shop exports) purge less.*
+- **IMPROVED:** Purge – bulk product updates take less CPU.*
+- **IMPROVED:** Page cache – a change of included or ignored query parameters purges only the affected copies.*
+- **IMPROVED:** Used CSS – less CPU when parsing stylesheets and saving posts.*
+- **IMPROVED:** Overview – refreshes once a minute and pauses while nobody uses the page.*
+- **IMPROVED:** Settings – settings without effect in the current cache mode are shown inactive with the reason.*
+- **IMPROVED:** Settings – exclusion list limits are checked on every save path.*
+- **IMPROVED:** Redis object cache – a value from another serializer is a miss instead of breaking the site.*
+- **IMPROVED:** Cloudflare Edge Caching – a site in a subfolder gets a rule for its own path only.*
+- **IMPROVED:** Heartbeat control – the interval also holds on edit screens and the WooCommerce order editor keeps it.*
+- **IMPROVED:** Compatibility – tested with WordPress 7.2 and PHP 8.6, no deprecation notices on PHP 8.5 and 8.6.*
+- **CHANGED:** Settings – a setting of the other cache mode is refused unless the same save switches the mode.*
+- **FIX:** Above-the-fold data – page views no longer lock the SQLite database.*
+- **FIX:** Cloudflare – CDN-Cache-Control no-store is also sent with the cache lifespan never.*
+- **FIX:** WooCommerce – a plugin manager that unloads WooCommerce in the admin no longer hides the cart settings.*
+- **FIX:** Used CSS – a changed stylesheet gets a new Used CSS file instead of leaving the page render-blocking.*
+- **FIX:** Settings preview – Redis and Memcached show the wp-config.php and drop-in changes.*
+- **FIX:** Preload – post types and taxonomies without a page of their own are no longer preloaded.*
+- **FIX:** Image conversion – uploads processed in the browser (WordPress 7.1+, Chromium browsers) get WebP and AVIF copies of every size.*
+- **FIX:** Disable block CSS – the wp-components stylesheet is kept.*
+- **FIX:** AI & MCP setup – a backslash in the name of a new Application Password is no longer stored.*
+
 ## 1.4.0 – 2026-11-22
 - **NEW:** Direct serving (off by default) – Apache serves cached pages without PHP; on Nginx the plugin generates a rules file for the server configuration.*
 - **NEW:** Direct serving – switched on before the server type is known (WP-CLI, MCP, a preset, a new server), its rules are written on the next admin visit of a logged-in user, with the cookies other plugins add.*
