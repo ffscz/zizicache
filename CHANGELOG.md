@@ -9,6 +9,8 @@ All notable changes to ZiziCache are documented here.
 - **NEW:** LiteSpeed mode – Cache 404 pages works here too, each 404 page is kept for an hour at most.*
 - **NEW:** Included URL parameters – a * at the end covers a group of parameters, for example attribute_pa_*.*
 - **NEW:** Developers – filter zizi_cache_wc_internal_meta_keys and action zizi_cache_purge_front_caches.*
+- **NEW:** Cache 404 pages – on Apache and LiteSpeed a missing image, script, stylesheet or font under wp-content gets the 404 from the server, without WordPress.*
+- **NEW:** LiteSpeed preload – the last 10 runs are listed with rendered pages and their average render time.*
 - **IMPROVED:** Page cache – with preloading on, expired pages stay served and are refreshed in the background a few at a time.*
 - **IMPROVED:** LiteSpeed preload – less load on shared hosting: slows down on slow renders, spreads expiry and also refreshes key pages it missed.*
 - **IMPROVED:** WooCommerce – product saves through the REST API (shop exports) purge less.*
