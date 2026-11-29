@@ -4,6 +4,19 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.3
+- **FIX:** Used CSS – large nested stylesheets no longer hit the memory limit.*
+- **FIX:** Used CSS – a CSS parser error no longer leaves the page unoptimized.*
+- **IMPROVED:** Used CSS – time, memory and lock checks per stylesheet, a stylesheet is never parsed twice at once.*
+- **IMPROVED:** Used CSS – less work for posts with their own Used CSS file.*
+- **IMPROVED:** Used CSS file method – versioned by content, copies kept until front caches refresh.*
+- **IMPROVED:** Used CSS file method – unused copies are also deleted without a purge, by the oldest cached page (file mode, after a month).*
+- **IMPROVED:** Purge Everything – Used CSS copies stay for cached pages.*
+- **IMPROVED:** Late fonts – stylesheet versioned by content.*
+- **CHANGED:** Used CSS – while a stylesheet is parsed in another request, the page is sent unoptimized and not cached.*
+- **CHANGED:** Developers – filter zizi_cache_used_css_piece_max_age removed.*
+- **CHANGED:** Developers – zizi_cache_used_css_key gets the key of a post's own file with its `-p<ID>` suffix.*
+
 ## 1.4.2
 - **FIX:** Used CSS – a stylesheet with a rule the CSS parser cannot read (Bricks frontend-layer.min.css) is loaded deferred on pages that do not use that rule, instead of blocking rendering on every page.*
 - **FIX:** Used CSS – Elementor Pro stylesheets with non-ASCII characters (Posts, Loop Grid) are parsed again instead of staying render-blocking.*
