@@ -4,6 +4,19 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.2
+- **FIX:** Used CSS – a stylesheet with a rule the CSS parser cannot read (Bricks frontend-layer.min.css) is loaded deferred on pages that do not use that rule, instead of blocking rendering on every page.*
+- **FIX:** Used CSS – Elementor Pro stylesheets with non-ASCII characters (Posts, Loop Grid) are parsed again instead of staying render-blocking.*
+- **FIX:** Responsive images – images keep the srcset WordPress gives them, and images whose original file name contains a size (banner-1200x628) get a srcset again instead of losing it.*
+- **FIX:** Responsive images – a srcset whose URLs contain commas (image CDNs, data: placeholders) is no longer broken when Bricks srcset URLs are corrected.*
+- **FIX:** Minify CSS – a stylesheet with comments only (child theme style.css) is removed from the page instead of loading as render-blocking.*
+- **FIX:** Used CSS – a post the shared Used CSS file of its type cannot take in (an extra stylesheet such as Code Block Pro) gets a file of its own instead of staying without Used CSS; the file goes when that post is saved or deleted.*
+- **FIX:** Used CSS – stylesheets with nested rules (CSS nesting, such as swiper.css) are covered instead of staying render-blocking on every page.*
+- **FIX:** Builder CSS – builders are found by their constant, parent theme and active plugin, so the generated CSS of Bricks, Divi, Oxygen, Breakdance, Beaver Builder and GenerateBlocks is no longer render-blocking.*
+- **FIX:** Used CSS – stylesheets up to 1.5 MB (Divi style-static.min.css) are covered when the memory left is enough for their rules, instead of staying render-blocking; a stylesheet that ran out of time or memory in parsing is left out on the next pages, also after a purge, instead of failing again.*
+- **FIX:** Page cache – in file mode (Apache, Nginx) visitors with a cookie of the zizi_cache_litespeed_vary_cookies filter get the page from PHP and it is not stored, instead of one visitor's page being served to everyone; direct serving matches these cookies by name only.*
+- **IMPROVED:** Log – the notes on vary and bypass cookies are written once the log level lets them in, entries LiteSpeed cannot vary on as an error.*
+
 ## 1.4.1
 - **NEW:** LiteSpeed – optional shared cache for shoppers with a cart (off by default), the cart updates through WooCommerce fragments.*
 - **NEW:** LiteSpeed mode – Cache 404 pages works here too, each 404 page is kept for an hour at most.*
