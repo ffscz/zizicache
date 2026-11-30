@@ -4,6 +4,10 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.4
+- **FIX:** Preload links and Quicklink – the current page, links to # and role="button" links are no longer prefetched.*
+- **IMPROVED:** Preload links – skips rel="nofollow", .no-prefetch, wp-admin and wp-*.php like Speculation Rules, and only links of the site itself.*
+
 ## 1.4.3
 - **FIX:** Used CSS – large nested stylesheets no longer hit the memory limit.*
 - **FIX:** Used CSS – a CSS parser error no longer leaves the page unoptimized.*
