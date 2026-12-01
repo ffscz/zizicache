@@ -4,6 +4,14 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.5
+- **FIX:** Delay JavaScript – jQuery load handlers added by delayed scripts are called ($(window).on('load'): Instagram feeds, sliders), in selected scripts and After page load.*
+- **FIX:** Delay JavaScript – window.onload of a delayed script runs once, also when the delayed scripts run while the page loads.*
+- **FIX:** Lazy render – class selectors match the whole class, product galleries above the fold no longer get content-visibility.*
+- **IMPROVED:** Responsive images – above-the-fold images with a srcset made by ZiziCache get sizes, no larger file than needed.*
+- **IMPROVED:** Preload – no unlink warnings in error handlers when queue files are missing.*
+- **CHANGED:** Lazy render – custom class selectors match the whole class like CSS (.foo no longer matches foo-bar).*
+
 ## 1.4.4
 - **FIX:** Preload links and Quicklink – the current page, links to # and role="button" links are no longer prefetched.*
 - **IMPROVED:** Preload links – skips rel="nofollow", .no-prefetch, wp-admin and wp-*.php like Speculation Rules, and only links of the site itself.*
