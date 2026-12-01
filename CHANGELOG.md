@@ -9,7 +9,8 @@ All notable changes to ZiziCache are documented here.
 - **FIX:** Delay JavaScript – window.onload of a delayed script runs once, also when the delayed scripts run while the page loads.*
 - **FIX:** Lazy render – class selectors match the whole class, product galleries above the fold no longer get content-visibility.*
 - **IMPROVED:** Responsive images – above-the-fold images with a srcset made by ZiziCache get sizes, no larger file than needed.*
-- **IMPROVED:** Preload – no unlink warnings in error handlers when queue files are missing.*
+- **FIX:** Plugin update – when its own files are replaced, ZiziCache leaves the rest of its work to the next request, so a mix of old and new files cannot end the update with a fatal error (protects the updates after this one).*
+- **IMPROVED:** Preload and Used CSS – no file warnings in error handlers such as Query Monitor when queue, lock or list files are missing, also on post save.*
 - **CHANGED:** Lazy render – custom class selectors match the whole class like CSS (.foo no longer matches foo-bar).*
 
 ## 1.4.4
