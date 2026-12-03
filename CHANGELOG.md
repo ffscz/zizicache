@@ -4,6 +4,9 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.6
+- **FIX:** Responsive images – WebP and AVIF uploads named like photo.jpg.webp keep their srcset, the image sizes no longer return 404.*
+
 ## 1.4.5
 - **FIX:** Delay JavaScript – jQuery load handlers added by delayed scripts are called ($(window).on('load'): Instagram feeds, sliders), in selected scripts and After page load.*
 - **FIX:** Delay JavaScript – window.onload of a delayed script runs once, also when the delayed scripts run while the page loads.*
