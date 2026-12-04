@@ -4,6 +4,14 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.7
+- **IMPROVED:** LiteSpeed preload – on LiteSpeed Enterprise pages keep their stored copy for up to 7 days (2 days when Cloudflare keeps HTML); the homepage, shop and category pages are still refreshed before their lifespan ends, the other pages are marked stale once it ends, so the next visitor gets the stored copy at once while LiteSpeed makes a new one in the background. No page is rendered ahead, no extra server load (setting Serve the stored copy after the lifespan, on by default). Not on OpenLiteSpeed, which sends the first visitor of a stale page to WordPress.*
+- **NEW:** LiteSpeed preload – setting Keep shared archives visible while they refresh: after a save the homepage, shop and category pages are marked stale instead of removed until the preload has the new copy (off by default; the filter zizi_cache_ls_stale_purge still overrides it).*
+- **IMPROVED:** Overview – in LiteSpeed mode Cache coverage counts the stored pages and splits them into fresh and stale, Preloaded says it is the result of the running or the last preload run.*
+- **NEW:** Cloudflare – in LiteSpeed mode a warning in Overview and Page Cache when the site runs behind the Cloudflare proxy without the ZiziCache Cloudflare integration, so Cloudflare may serve HTML that ZiziCache purges never reach.*
+- **IMPROVED:** Simple mode – Page cache switches on the LiteSpeed preload and serving the stored copy after the lifespan in LiteSpeed mode.*
+- **NEW:** Developers – filters zizi_cache_ls_stale_serve, zizi_cache_ls_stale_store_ttl, zizi_cache_ls_stale_sweep_limit and zizi_cache_cdn_stale_while_revalidate (off by default).*
+
 ## 1.4.6
 - **FIX:** Responsive images – WebP and AVIF uploads named like photo.jpg.webp keep their srcset, the image sizes no longer return 404.*
 
