@@ -4,6 +4,28 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.8
+- **NEW:** Redis – Transient TTL setting: transients with their own expiry can live longer; the default changes nothing.*
+- **NEW:** Metrics – the newest lab run stored through MCP is shown.*
+- **IMPROVED:** Less server load – font measurements are stored at about a tenth of the size.*
+- **IMPROVED:** Less server load – learned LCP images survive a purge.*
+- **IMPROVED:** Less server load – a new LCP image reaches the cache with the regular preload, without waking the worker for every page.*
+- **IMPROVED:** Reliability – a single failed CDN check no longer empties the whole cache.*
+- **IMPROVED:** Reliability – the Redis drop-in no longer loses missing-option entries under concurrent requests.*
+- **IMPROVED:** Reliability – Memcached with SASL credentials no longer causes a fatal error.*
+- **IMPROVED:** Reliability – license and update server outages no longer slow update checks or count as an invalid license.*
+- **IMPROVED:** Fonts – Google fonts from theme.json are stored locally, including preload and Early Hints.*
+- **IMPROVED:** Fonts – the Google preconnect stays as long as it is needed.*
+- **IMPROVED:** Fonts – similar family names and Font Awesome are told apart.*
+- **IMPROVED:** Images – no duplicate image preload.*
+- **IMPROVED:** CSS – stylesheets with @import stay render-blocking.*
+- **IMPROVED:** JavaScript – module scripts from a CDN are no longer copied to the site.*
+- **IMPROVED:** Integrations – fixes for ACF, Polylang, WPML, Weglot, TranslatePress, Elementor, EWWW, ShortPixel, SiteGround, BuddyBoss and WooCommerce.*
+- **IMPROVED:** Self-test – detects that Cloudflare Speed Brain refuses prefetch.*
+- **IMPROVED:** Settings – the change preview shows that turning the CDN off turns Cloudflare off too.*
+- **IMPROVED:** Uninstall – cleans up indexes, licenses and folders on every site of a network.*
+- **IMPROVED:** WP-CLI – reports Redis errors instead of success.*
+
 ## 1.4.7
 - **IMPROVED:** LiteSpeed preload – on LiteSpeed Enterprise pages keep their stored copy for up to 7 days (2 days when Cloudflare keeps HTML); the homepage, shop and category pages are still refreshed before their lifespan ends, the other pages are marked stale once it ends, so the next visitor gets the stored copy at once while LiteSpeed makes a new one in the background. No page is rendered ahead, no extra server load (setting Serve the stored copy after the lifespan, on by default). Not on OpenLiteSpeed, which sends the first visitor of a stale page to WordPress.*
 - **NEW:** LiteSpeed preload – setting Keep shared archives visible while they refresh: after a save the homepage, shop and category pages are marked stale instead of removed until the preload has the new copy (off by default; the filter zizi_cache_ls_stale_purge still overrides it).*
