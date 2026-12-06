@@ -4,12 +4,6 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
-## 1.4.9
-- **IMPROVED:** Reliability – a cache folder that cannot be deleted no longer stops the clean-up of the purged cache; the first purge a day later tries it again.*
-- **FIX:** ZiziBlocks – a block that fails while rendering keeps its fallback content (for example the price) instead of an empty space, and a cached block is not rendered again for a minute.*
-- **FIX:** License – after a subscription renewal the License page shows the new end date instead of Expired.*
-- **FIX:** CDN – the secret in the failover cron address is hidden with plain asterisks.*
-
 ## 1.4.8
 - **NEW:** Redis – Transient TTL setting: transients with their own expiry can live longer; the default changes nothing.*
 - **NEW:** Metrics – the newest lab run stored through MCP is shown.*
