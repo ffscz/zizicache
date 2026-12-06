@@ -4,6 +4,25 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.9
+- **IMPROVED:** Reliability – a cache folder that cannot be deleted no longer stops the clean-up of the purged cache; the first purge a day later tries it again. An update run from WP-CLI also refreshes the protection rules of the cache folder.*
+- **IMPROVED:** Fonts – font statistics and detected fonts survive the cache lifespan, so the cache is no longer rebuilt for the same fonts.*
+- **IMPROVED:** Fonts – local font copies stay while cached pages use them; the font beacon limit counts visitors behind a proxy.*
+- **IMPROVED:** Images – the delivery mode behind Cloudflare no longer changes when the check runs from cron; image preload also when the head tag has attributes.*
+- **IMPROVED:** Purge and preload – LCP and above-the-fold data stay correct after a full purge and with a full store; a preload queue file that cannot be read is kept.*
+- **IMPROVED:** JavaScript and CSS – a self-hosted file keeps the hints of its host while the page still loads more from it.*
+- **IMPROVED:** Overview – cached pages are counted once, also with currency, language or mobile copies.*
+- **IMPROVED:** Settings – Redis and Memcached can no longer be on together through the REST API; a warning when wp-config.php sets WP_CACHE to another value than true.*
+- **IMPROVED:** Uninstall – works from any plugin folder and in a bulk delete; on a network every site follows its own Keep data setting.*
+- **IMPROVED:** Less server load – unused code and REST routes removed; the index analysis no longer reads server-wide statistics.*
+- **FIX:** ZiziBlocks – a block that fails while rendering keeps its fallback content (for example the price) instead of an empty space, and a cached block is not rendered again for a minute.*
+- **FIX:** License – after a subscription renewal the License page shows the new end date instead of Expired; an expired license can be deactivated.*
+- **FIX:** CDN – the secret in the failover cron address is hidden with plain asterisks; testing an unsaved Cloudflare token keeps the state of the saved one.*
+- **FIX:** WooCommerce – an address with page=wc-admin and a path list no longer ends with error 500.*
+- **FIX:** ShortPixel AI – its lazy load comes back when ZiziCache lazy load is switched off.*
+- **SECURITY:** Loopback requests send HTTP Basic credentials only to this site; an old Cloudflare token is removed from finished jobs.*
+- **SECURITY:** MCP – refreshing an OAuth token requires the client ID, token revocation is rate limited; AI texts also mask the Redis user, the loopback user and alert e-mails.*
+
 ## 1.4.8
 - **NEW:** Redis – Transient TTL setting: transients with their own expiry can live longer; the default changes nothing.*
 - **NEW:** Metrics – the newest lab run stored through MCP is shown.*
