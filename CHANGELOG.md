@@ -4,6 +4,15 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.11
+- **IMPROVED:** WP-CLI – settings, the page cache drop-in, wp-config.php and object-cache.php written or removed from WP-CLI or a system cron take effect at once also where PHP does not check changed files again (opcache.validate_timestamps=0), instead of after the next PHP restart (a signed request to the site itself; WP-CLI warns when it fails).*
+- **IMPROVED:** WP-CLI – from the next update on, a plugin update run from WP-CLI also reloads the plugin files in the web server's PHP; after this update, restart PHP once where opcache.validate_timestamps=0.*
+- **FIX:** Page cache – settings written straight into the ZIZI_CACHE_CONFIG option from WP-CLI (wp option update or patch) reach the page cache at once instead of one change later.*
+- **FIX:** WooCommerce – with CURCY and its approximate price, a page showing the price in the currency of the visitor's country is no longer stored for everyone.*
+- **FIX:** Object cache – with Memcached, Redis or another object cache, switching an MCP setting no longer makes an option that another request added at the same moment look missing.*
+- **IMPROVED:** Overview – in LiteSpeed mode the chart of generated pages says when none was counted in the last 30 days instead of showing empty bars.*
+- **IMPROVED:** Overview – in the requests chart the generated part of a bar is easier to see and a gap sets it apart from the cache part.*
+
 ## 1.4.10
 - **NEW:** Purge – on the Page Cache tab: post types whose save purges the whole cache, pages purged with every automatic purge together with their next pages (/page/2/ and on), and a whole cache purge when an ACF options page is saved.*
 - **FIX:** Bricks – content and templates written only as post meta (MCP, Abilities API) are purged like a save in the builder; a changed template purges the whole cache.*
