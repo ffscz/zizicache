@@ -4,6 +4,19 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.12
+- **FIX:** Cloudflare – Edge Caching stores only addresses without a query string, so after a purge visitors from campaign links (utm_*, fbclid) no longer get a copy up to a day old; the rule updates itself after the update.*
+- **FIX:** LiteSpeed – with the CURCY approximate price or WOOCS by country, a page in the currency of the visitor's country is no longer stored in the LiteSpeed cache for everyone, as in file mode.*
+- **IMPROVED:** Early Hints – the hint for the learned LCP image carries its srcset and sizes, and an image inside a <picture> gets none, so the browser no longer downloads an extra copy of the image.*
+- **IMPROVED:** Images – the poster of a video that is the LCP element is learned and preloaded.*
+- **NEW:** Core Web Vitals – p90 next to p75 on the metrics page and in MCP.*
+- **NEW:** Overview – share of back and forward navigations restored from the back/forward cache (BFCache), also in MCP.*
+- **IMPROVED:** Core Web Vitals – TTFB of real visitors no longer counts pages restored from the back/forward cache or prerendered, like CrUX; automated browsers are not measured.*
+- **IMPROVED:** AI – the URL check reports anti-flicker snippets and entrance animations that hide the page, the lab run reports images loading in hidden parts of the page, and the skill explains how to measure with Playwright.*
+- **IMPROVED:** Page cache – settings written by another plugin straight into the ZIZI_CACHE_CONFIG option reach the page cache in every request, and WP-CLI says when opcache.restrict_api keeps the web server from reloading changed files.*
+- **IMPROVED:** Reliability – background jobs with Redis or Memcached down, the trash folder after a deactivation, and a CURCY cookie in an unexpected format.*
+- **IMPROVED:** Admin – the empty part of meters and bars is easier to see.*
+
 ## 1.4.11
 - **IMPROVED:** WP-CLI – settings, the page cache drop-in, wp-config.php and object-cache.php written or removed from WP-CLI or a system cron take effect at once also where PHP does not check changed files again (opcache.validate_timestamps=0), instead of after the next PHP restart (a signed request to the site itself; WP-CLI warns when it fails).*
 - **IMPROVED:** WP-CLI – from the next update on, a plugin update run from WP-CLI also reloads the plugin files in the web server's PHP; after this update, restart PHP once where opcache.validate_timestamps=0.*
