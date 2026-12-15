@@ -4,6 +4,23 @@ All notable changes to ZiziCache are documented here.
 
 == Changelog ==
 
+## 1.4.13
+- **SECURITY:** CSS and JavaScript minification – a stylesheet or an inline script could make the minifier copy another file of the server into the public cache. Only signed-in users who may write CSS or scripts could do it, for example authors with the custom CSS of Elementor Pro. The update also deletes copies it recognizes. Update soon.*
+- **NEW:** Core Web Vitals – a panel in the admin bar instead of the floating banner shows the page you are viewing: p75 of real visitors on mobile and desktop, the worst metric, the LCP element and the load timeline.*
+- **IMPROVED:** Quicklink – new sites load at most 6 pages ahead per page view, 2 at a time (20 and 5 before), and the settings warn that a high limit can overload a busy server. Stored values stay: if yours is higher, lower Total Limit to 6.*
+- **FIX:** Quicklink – in Firefox and Safari, where it stands in for Speculation Rules, a page loads ahead only when its link is pointed at or touched, not up to 20 at once after the page loads. Total Limit now also holds for links that come into view together.*
+- **IMPROVED:** Purge – changing Quicklink or Speculation Rules (except prerendering) no longer clears the whole cache: pages stay served and are refreshed in the background. Sites with a cache in front of the server keep the full purge.*
+- **IMPROVED:** Cloudflare – Edge Caching also keeps the Speculation Rules file, so browsers no longer load it from your server. If several sites share one Cloudflare zone, update all of them.*
+- **FIX:** Cloudflare and other CDNs – pages with campaign parameters (utm_*, fbclid) get the right cache headers in LiteSpeed mode, excluded pages are not stored by the CDN, and an outdated Cloudflare rule no longer keeps copies a purge cannot reach.*
+- **FIX:** Images – the learned LCP image is right more often: slow images that appear after a heading, SVG images, and images after the CDN is switched on, changed or back from an outage. Automated browsers no longer teach it.*
+- **FIX:** Page cache – pages opened by users who can edit content are never stored, also with caching for logged-in users and the admin testing mode of fonts.*
+- **FIX:** Purge – a purge or a rebuild planned for the end of a request is finished also when the visitor leaves before the page loads.*
+- **FIX:** WooCommerce – with Price Based on Country, preloading uses the store's base country instead of the country of the server.*
+- **FIX:** Object cache – on Windows servers with the PHP extension memcache, clearing the object cache now takes effect for all requests. Before, an update of WordPress could keep returning you to the database update page.*
+- **IMPROVED:** Core Web Vitals – the causes of slow LCP and FCP leave out pages restored from the back/forward cache and prerendered pages, and the lazy-load warning counts only views of the current copy of the page.*
+- **IMPROVED:** AI – the public OAuth discovery documents may be cached for 5 minutes, so MCP clients that are not signed in load the server less.*
+- **IMPROVED:** Admin – clearer texts in all 14 languages: percents, plurals and punctuation as each language writes them, numbers stay on one line with their units, and the help of Eagerness Level says what the option does.*
+
 ## 1.4.12
 - **FIX:** Cloudflare – Edge Caching stores only addresses without a query string, so after a purge visitors from campaign links (utm_*, fbclid) no longer get a copy up to a day old; the rule updates itself after the update.*
 - **FIX:** LiteSpeed – with the CURCY approximate price or WOOCS by country, a page in the currency of the visitor's country is no longer stored in the LiteSpeed cache for everyone, as in file mode.*
